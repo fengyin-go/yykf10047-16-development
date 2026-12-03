@@ -45,8 +45,12 @@ class BaseModuleService:
         return store.find(self.MODULE, entry_id)
 
     def create_entry(self, values: dict[str, Any]) -> tuple[dict[str, Any] | None, list[str]]:
+        """登记入口；调用方提供新字段时走各模块的可选入参覆盖。"""
         with store.edit(self.MODULE):
             return self._create_entry(values)
+
+    def add_record(self, values: dict[str, Any]) -> tuple[dict[str, Any] | None, list[str]]:
+        return self.create_entry(values)
 
     def _create_entry(self, values: dict[str, Any]) -> tuple[dict[str, Any] | None, list[str]]:
         missing = [

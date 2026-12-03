@@ -181,6 +181,7 @@ export const MODULES: ModuleMeta[] = [
     hold: null,
     actionTargets: {"方法确认": "已确认", "提交确认": "待确认", "撤回记录": "已撤回"},
     metrics: ["方法总数", "待确认方法", "已确认方法"],
+    requiredFields: ["方法编号", "方法来源", "适用范围"],
   },
   {
     key: "validation",
@@ -188,11 +189,12 @@ export const MODULES: ModuleMeta[] = [
     entity: "方法验证",
     desc: "研究员在方法验证中核对验证方法与验证参数，由负责人执行验证确认。",
     fields: ["验证方法", "验证参数", "回收率值", "验证结论", "负责人", "附注"],
-    statuses: ["草稿", "待确认", "已确认", "已撤回"],
+    statuses: ["草稿", "待确认", "已确认", "已退回", "已撤回"],
     actions: ["验证确认", "提交确认", "撤回记录"],
     hold: null,
     actionTargets: {"验证确认": "已确认", "提交确认": "待确认", "撤回记录": "已撤回"},
     metrics: ["验证总数", "待确认验证", "已确认验证"],
+    importEnabled: true,
   },
   {
     key: "waste",

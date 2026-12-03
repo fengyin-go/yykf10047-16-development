@@ -251,3 +251,41 @@ h2 {
     max-height: 90dvh;
   }
 }
+/* 核对单导入与验证依据面板 */
+.import-panel,
+.verify-panel {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.panel-head h3 { margin: 0 0 4px; font-size: 16px; }
+.panel-head h4 { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+.panel-desc { color: var(--muted); font-size: 12px; margin: 2px 0 0; }
+.import-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-end;
+  margin: 12px 0;
+}
+.import-field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.import-field input[type='text'],
+.import-field input:not([type]) { min-width: 180px; }
+.import-message { font-size: 13px; margin: 8px 0; }
+.import-summary { font-size: 12px; color: var(--muted); margin: 8px 0; }
+.import-table small { color: var(--muted); }
+.verify-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 12px 0; }
+.verify-block { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; background: #fafbf9; }
+.verify-list { list-style: none; margin: 0; padding: 0; font-size: 12px; display: flex; flex-direction: column; gap: 6px; }
+.verify-list label { display: flex; gap: 6px; align-items: flex-start; }
+.scope-form { display: flex; gap: 10px; align-items: flex-end; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+.line-input { width: 88px; padding: 4px 6px; border: 1px solid #9eafa4; border-radius: 6px; font-size: 12px; }

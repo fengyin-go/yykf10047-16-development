@@ -15,6 +15,12 @@
       </div>
     </header>
 
+    <ValidationImportPanel
+      v-if="meta.importEnabled"
+      :module-key="meta.key"
+      @imported="reload"
+    />
+
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
         <span class="stat-label">{{ item.label }}</span>
@@ -43,6 +49,7 @@
           <th v-for="column in meta.fields" :key="column">{{ column }}</th>
           <th>当前状态</th>
           <th>可执行动作</th>
+          <th v-if="meta.key === 'method'">验证依据</th>
         </tr>
       </thead>
       <tbody>
@@ -61,21 +68,37 @@
               {{ action }}
             </button>
           </td>
+          <td v-if="meta.key === 'method'" class="row-actions">
+            <button
+              class="link"
+              type="button"
+              :data-testid="`open-verifications-${row.id}`"
+              @click="toggleVerifications(row)"
+            >
+              {{ activeMethodId === Number(row.id) ? '收起验证依据' : '查看验证依据' }}
+            </button>
+          </td>
         </tr>
         <tr v-if="!rows.length">
-          <td :colspan="meta.fields.length + 2" class="empty-state">
+          <td :colspan="meta.fields.length + 2 + (meta.key === 'method' ? 1 : 0)" class="empty-state">
             暂无{{ meta.name }}数据，可先登记{{ meta.entity }}
           </td>
         </tr>
       </tbody>
     </table></div>
 
+    <MethodVerificationPanel
+      v-if="meta.key === 'method' && activeMethodEntry"
+      :method="activeMethodEntry"
+      @refresh="reload"
+    />
+
     <div v-if="showCreate" class="modal-backdrop" data-testid="create-modal">
       <form class="modal" @submit.prevent="submitCreate">
         <h3>登记{{ meta.entity }}</h3>
         <label v-for="field in meta.fields" :key="field" class="create-field">
           <span>{{ field }}</span>
-          <input v-model="createValues[field]" :data-testid="`create-${field}`" :required="meta.fields.slice(0, 3).includes(field)" />
+          <input v-model="createValues[field]" :data-testid="`create-${field}`" :required="requiredFields.includes(field)" />
         </label>
         <div class="page-actions">
           <button class="btn" type="button" @click="showCreate = false">取消</button>
@@ -96,6 +119,8 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 
+import MethodVerificationPanel from '@/components/MethodVerificationPanel.vue'
+import ValidationImportPanel from '@/components/ValidationImportPanel.vue'
 import {
   createEntry,
   downloadEntries,
@@ -112,9 +137,19 @@ const total = ref(0)
 const errorMessage = ref('')
 const filters = ref<Record<string, string>>({})
 const filterFields = meta.fields.slice(0, 3)
+const requiredFields = meta.requiredFields ?? meta.fields.slice(0, 3)
 const showCreate = ref(false)
 const creating = ref(false)
 const createValues = ref<Record<string, string>>({})
+const activeMethodId = ref<number | null>(null)
+const activeMethodEntry = computed<EntryRow | null>(() =>
+  rows.value.find((row) => Number(row.id) === activeMethodId.value) ?? null,
+)
+
+function toggleVerifications(row: EntryRow) {
+  const id = Number(row.id)
+  activeMethodId.value = activeMethodId.value === id ? null : id
+}
 const stats = computed(() => [
   { label: meta.metrics[0], value: total.value },
   { label: meta.metrics[1], value: rows.value.filter((row) => row.status === meta.statuses[1]).length },
